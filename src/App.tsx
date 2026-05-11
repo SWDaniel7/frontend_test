@@ -3,6 +3,7 @@ import {
   createTodo,
   deleteTodo,
   fetchTodos,
+  TODOS_API_BASE,
   updateTodo,
   type Todo,
 } from './api/todos'
@@ -106,7 +107,10 @@ function App() {
     <div className="app">
       <header className="app-header">
         <h1>할 일</h1>
-        <p className="hint">API: http://localhost:5001/todos (5000은 macOS AirPlay과 충돌)</p>
+        <p className="hint">
+          REST API: {TODOS_API_BASE} — Atlas·Mongo는 백엔드 .env의 MONGODB_URI만 사용합니다.
+          포트 기본 5001은 todo-backend와 동일합니다(macOS에서 5000은 AirPlay과 충돌 가능).
+        </p>
       </header>
 
       {error ? (

@@ -9,6 +9,11 @@ lerna-debug.log*
 
 node_modules
 dist
+
+# 로컬 환경 변수(VITE_* 등). 원격 URL을 넣을 때 실수로 커밋되지 않게 함
+.env
+.env.local
+.env.*.local
 dist-ssr
 *.local
 
