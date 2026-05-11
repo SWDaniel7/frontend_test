@@ -15,6 +15,7 @@ function App() {
   const [editingId, setEditingId] = useState<string | null>(null)
   const [editDraft, setEditDraft] = useState('')
   const [loading, setLoading] = useState(true)
+  const [adding, setAdding] = useState(false)
   const [busyId, setBusyId] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
 
@@ -35,9 +36,8 @@ function App() {
           )
         }
       } finally {
-        if (!cancelled) {
-          setLoading(false)
-        }
+        // Strict Mode 첫 마운트 해제 시 cancelled=true 가 되어 여기를 건너뛰면 "불러오는 중"에 멈출 수 있음
+        setLoading(false)
       }
     }
 
@@ -52,12 +52,15 @@ function App() {
     const title = newTitle.trim()
     if (!title) return
     setError(null)
+    setAdding(true)
     try {
       const created = await createTodo(title)
       setTodos((prev) => [created, ...prev])
       setNewTitle('')
     } catch (err) {
       setError(err instanceof Error ? err.message : '추가하지 못했습니다.')
+    } finally {
+      setAdding(false)
     }
   }
 
@@ -108,8 +111,10 @@ function App() {
       <header className="app-header">
         <h1>할 일</h1>
         <p className="hint">
-          REST API: {TODOS_API_BASE} — Atlas·Mongo는 백엔드 .env의 MONGODB_URI만 사용합니다.
-          포트 기본 5001은 todo-backend와 동일합니다(macOS에서 5000은 AirPlay과 충돌 가능).
+          REST API: {TODOS_API_BASE}
+          {import.meta.env.DEV
+            ? ' (개발: Vite가 /api → localhost:5001 로 넘김. 백엔드 `npm start` 또는 `node index.js` 필요)'
+            : ' — 백엔드는 보통 :5001(macOS에서 5000은 AirPlay과 충돌 가능). Mongo는 .env의 MONGODB_URI만'}
         </p>
       </header>
 
@@ -119,7 +124,17 @@ function App() {
         </div>
       ) : null}
 
-      <form className="add-form" onSubmit={handleAdd}>
+      {error && !loading ? (
+        <p className="muted form-hint-after-error">
+          목록 조회만 실패한 경우입니다. 아래에 입력한 뒤 추가 버튼을 누르면 같은 서버로 다시 요청됩니다.
+        </p>
+      ) : null}
+
+      <form
+        className="add-form"
+        onSubmit={handleAdd}
+        aria-busy={adding}
+      >
         <label htmlFor="new-todo" className="sr-only">
           새 할 일
         </label>
@@ -130,8 +145,11 @@ function App() {
           onChange={(e) => setNewTitle(e.target.value)}
           placeholder="할 일을 입력하세요"
           autoComplete="off"
+          disabled={adding}
         />
-        <button type="submit">추가</button>
+        <button type="submit" disabled={adding}>
+          {adding ? '추가 중…' : '추가'}
+        </button>
       </form>
 
       {loading ? (
