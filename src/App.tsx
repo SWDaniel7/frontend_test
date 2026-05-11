@@ -106,7 +106,7 @@ function App() {
     <div className="app">
       <header className="app-header">
         <h1>할 일</h1>
-        <p className="hint">API: http://localhost:5000/todos</p>
+        <p className="hint">API: http://localhost:5001/todos (5000은 macOS AirPlay과 충돌)</p>
       </header>
 
       {error ? (

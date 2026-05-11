@@ -7,9 +7,10 @@ export type Todo = {
   updatedAt?: string
 }
 
+// macOS는 5000이 AirPlay에 점유되는 경우가 많아, todo-backend 기본 포트(5001)와 맞춤
 const baseUrl =
   import.meta.env.VITE_API_BASE_URL?.replace(/\/$/, '') ||
-  'http://localhost:5000/todos'
+  'http://localhost:5001/todos'
 
 async function parseResponse<T>(res: Response): Promise<T> {
   const data: unknown = await res.json().catch(() => ({}))
