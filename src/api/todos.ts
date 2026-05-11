@@ -7,21 +7,9 @@ export type Todo = {
   updatedAt?: string
 }
 
-function resolveApiBase(): string {
-  const fromEnv = import.meta.env.VITE_API_BASE_URL
-  if (fromEnv) return fromEnv.replace(/\/$/, '')
-
-  // 로컬에서는 Vite 프록시(/todos → localhost:5000)로 동일 출처 요청 → 403/CORS 완화
-  if (import.meta.env.DEV) return '/todos'
-  if (typeof window !== 'undefined') {
-    const { hostname } = window.location
-    if (hostname === 'localhost' || hostname === '127.0.0.1') return '/todos'
-  }
-
-  return 'http://localhost:5000/todos'
-}
-
-const baseUrl = resolveApiBase()
+const baseUrl =
+  import.meta.env.VITE_API_BASE_URL?.replace(/\/$/, '') ||
+  'http://localhost:5000/todos'
 
 async function parseResponse<T>(res: Response): Promise<T> {
   const data: unknown = await res.json().catch(() => ({}))
