@@ -106,7 +106,9 @@ function App() {
     <div className="app">
       <header className="app-header">
         <h1>할 일</h1>
-        <p className="hint">백엔드: localhost:5000 · 경로 /todos</p>
+        <p className="hint">
+          로컬 개발 시 API는 Vite 프록시(`/todos` → `localhost:5000`)를 통합니다.
+        </p>
       </header>
 
       {error ? (
