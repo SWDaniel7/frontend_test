@@ -112,9 +112,11 @@ function App() {
         <h1>할 일</h1>
         <p className="hint">
           REST API: {TODOS_API_BASE}
-          {import.meta.env.DEV
-            ? ' (개발: Vite가 /api → localhost:5001 로 넘김. 백엔드 `npm start` 또는 `node index.js` 필요)'
-            : ' — 백엔드는 보통 :5001(macOS에서 5000은 AirPlay과 충돌 가능). Mongo는 .env의 MONGODB_URI만'}
+          {import.meta.env.VITE_API_BASE_URL?.trim()
+            ? ' — `.env`의 `VITE_API_BASE_URL`로 요청합니다.'
+            : import.meta.env.DEV
+              ? ' — 개발 기본: `/api/todos` → Vite 프록시 → `localhost:5001`. 배포 주소를 쓰려면 `.env`에 `VITE_API_BASE_URL`을 넣으세요.'
+              : ' — 프로덕션에서 `.env`의 `VITE_API_BASE_URL`이 없으면 코드 기본값을 씁니다.'}
         </p>
       </header>
 
