@@ -30,6 +30,10 @@
   border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent);
 }
 
+.form-hint-after-error {
+  margin: -0.5rem 0 0.5rem;
+}
+
 .add-form {
   display: flex;
   gap: 0.5rem;
